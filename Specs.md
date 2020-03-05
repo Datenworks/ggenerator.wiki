@@ -1,4 +1,5 @@
 _**# How specs works**_
+
 To have a valid output, the specs needs to be like a python dictionary, as a .txt or .json file.
 There are 5 parameters that you need to pass to create your file/output, and they will work as the dict keys and cannot be empty: id, size, fields, format, serializers.
 Every single parameter has their own validators to work right, which are:
