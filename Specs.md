@@ -1,11 +1,31 @@
 _**Welcome to the ggenerator wiki!**_
 
-# How specs works
+_**# How specs works**_
 To have a valid output, the specs needs to be like a python dictionary, as a .txt or .json file.
-There are 5 parameters that you need to pass to create your file/output, and they cannot be empty: id, size, fields, format, serializers.
+There are 5 parameters that you need to pass to create your file/output, and they will work as the dict keys and cannot be empty: id, size, fields, format, serializers.
 Every single parameter has their own validators to work right, which are:
---id:
+_**--id:**_
 1. can be anything that you need inside the "";
+
+_**--size:**_
+1. cant be None;
+2. its needs to be a int Type;
+3. must be bigger than 0;
+
+_**--fields:**_
+1. cant be None;
+2. its needs to be a list Type;
+3. must be bigger than 0;
+
+_**--format**_
+1. cant be None;
+2. must have a length bigger than 0;
+
+_**--serializers**_
+1. cant be None;
+2. must have a length bigger than 0;
+
+-----------------------------------------
 
 You need to pass the "type" key inside the file to generate the correct output, like the next example for Amazon S3:
 
@@ -19,12 +39,13 @@ You need to pass the "type" key inside the file to generate the correct output, 
             `}}`
         `]`
     `}`
+
 or:
 
 `def valid_s3_presigned_spec():`
     `return {"to": [{"type": "s3-url"}]}`
 
-For .txt files, you can pass the full dict file(like .json), as next:
+For .txt files, you can pass the full dict file(like .json), and select the output in the 'dict['format']', as next:
 
 `def valid_spec():`
     `import json`
@@ -75,6 +96,8 @@ For .txt files, you can pass the full dict file(like .json), as next:
             `}`
         `}`
     `})`
+
+If you need to see more about format, check the format section of this wiki.
 
 
 
