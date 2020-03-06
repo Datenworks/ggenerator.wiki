@@ -38,22 +38,26 @@ You need to pass the `"type"` key inside the file to generate the correct output
 ### _**For Amazon S3**_
 
 _**Ex.1 with a acess return method:**_
-```
-def valid_s3_spec():
-    return {
-        "to": [{
-            "type": "s3",
-            "options": {
-                "bucket": "bucket",
-                "key": "key"
-            }}
-        ]
-    }
+```json
+{
+    "to": [{
+        "type": "s3",
+        "options": {
+            "bucket": "bucket",
+            "key": "key"
+        }}
+    ]
+}
 ```
 _**Ex.2 s3-url type:**_
-```
-def valid_s3_presigned_spec():
-  return {"to": [{"type": "s3-url"}]}
+```json
+{
+    "to": [
+        {
+            "type": "s3-url"
+        }
+    ]
+}
 ```
 
 ## _**Example**_
