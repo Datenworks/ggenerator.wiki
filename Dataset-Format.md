@@ -27,12 +27,12 @@ By default the format is:
 **Configuration parameters:**
 1. `type`: **Required**, recognising only text "csv" as valid value.
 2. `options`: **Optional**, here you can set other parameters for the file.
-3. `header`: Show the presence/absence of header in your csv file.
+     - `header`: Show the presence/absence of header in your csv file.
 
-   **Default value**: `false`
-4. `sep`: indicates the character used for separation of values.
+       **Default value**: `false`
+     - `sep`: indicates the character used for separation of values.
 
-   **Default value**: `,`
+       **Default value**: `,`
  
 
 **Example:**
@@ -58,12 +58,12 @@ Must be configured in the dataset specification same as below.
 **Configuration parameters:**
 1. `type`: **Required**, recognising only text "json-array" as valid value.
 2. `options`: **Optional**, here you can set other parameters for the file.
-3. `pretty`: Indicate if outgoing JSON content must be formatted in indentation mode.
+     - `pretty`: Indicate if outgoing JSON content must be formatted in indentation mode.
    
-   **Default value**: `false`
-4. `minify`: Indicate if outgoing JSON content must be formatted in compacted mode.
+       **Default value**: `false`
+     - `minify`: Indicate if outgoing JSON content must be formatted in compacted mode.
 
-   **Default value**: `true`
+       **Default value**: `true`
 
 **Example:**
 
