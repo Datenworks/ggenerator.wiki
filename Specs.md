@@ -1,8 +1,15 @@
-_**# How specs works**_
+_**### What is the Spec?**_
+
+The Spec is a file with the required parameters that the program will use to validate the output. 
+
+----------------------------
+
+_**### How specs works?**_
 
 To have a valid output, the specs need to be like a python dictionary, as a .txt or .json file.
 There are 5 parameters that you need to pass to create your file/output, and they will work as the dict keys and cannot be empty: id, size, fields, format, serializers.
 Every single parameter has its own validators to work right, which are:
+
 _**--id:**_
 1. can be anything that you need inside the "";
 
