@@ -2,7 +2,7 @@
 
 
 ## Whats is serializer?
-**Serializer** is an required specification to designate the path where you want to write AWS S3, GCS or a File.
+**Serializer** is an required specification to designate the path where you want to write AWS S3, GCS or a Local file.
 
 ## How to use it?
 It's simple to use, basically you need to choose a type:
