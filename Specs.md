@@ -2,7 +2,7 @@
 
 The Spec is a file with the required parameters that the program will use to validate the output. 
 
-----------------------------
+-------------
 
 _**### How specs works?**_
 
