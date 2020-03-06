@@ -1,14 +1,14 @@
 _**# How specs works**_
 
-To have a valid output, the specs needs to be like a python dictionary, as a .txt or .json file.
+To have a valid output, the specs need to be like a python dictionary, as a .txt or .json file.
 There are 5 parameters that you need to pass to create your file/output, and they will work as the dict keys and cannot be empty: id, size, fields, format, serializers.
-Every single parameter has their own validators to work right, which are:
+Every single parameter has its own validators to work right, which are:
 _**--id:**_
 1. can be anything that you need inside the "";
 
 _**--size:**_
 1. cant be None;
-2. its needs to be a int Type;
+2. its needs to be an int Type;
 3. must be bigger than 0;
 
 _**--fields:**_
@@ -26,7 +26,7 @@ _**--serializers**_
 
 -----------------------------------------
 
-You need to pass the "type" key inside the file to generate the correct output, like the next example for Amazon S3:
+You need to pass the "type" key inside the file to generate the correct output, as the next example for Amazon S3:
 
 `def valid_s3_spec():`
     `return {`
@@ -96,7 +96,7 @@ For .txt files, you can pass the full dict file(like .json), and select the outp
         `}`
     `})`
 
-If you need to see more about format, check the format section of this wiki.
+If you need to see more about the 'format' key, check the format section of this wiki.
 
 
 
