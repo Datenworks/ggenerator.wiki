@@ -1,4 +1,4 @@
-_**### What is the Spec?**_
+### _**What is the Spec?**_
 
 The Spec is a file with the required parameters that the program will use to validate the output. 
 
