@@ -1,18 +1,19 @@
 # GGenerator
 
 
-## Whats is generator format?
-**Generator format** is an required specification to define what is the file type you would like to build, CSV or Json. 
-## Generator format CSV
-List of values ​​separated by delimiter characters(by default `,`). Must be configured in the dataset specification.
+## Whats is format?
+**Dataset format** is a required specification to define what file type you would like to build. Right now we onlyhave two types: CSV and Json. 
 
-**Generator format CSV** have two possibles options:
-* Header
+## CSV Format
+List of values ​​separated by a delimiter character(by default `,`). Must be configured in the dataset specification.
+
+**CSV** have two possibles options:
+* header
 * sep 
 
-Header can be true or false, if header be true in your CSV file, it will show the index and body. If header be false, he only show the body.
+Header can be true or false, if header be true in your CSV file, it will show the index and body. If header be false, it only shows the body.
 
-Sep is used to know how will you be separated the columns, with "/", ".", ";", will be separated according to your option.
+sep is used to know how you will separate the columns, examples: "/", ".", ";". It will be separated according to your option.
 
 By default the format is:
 ```
@@ -21,12 +22,12 @@ By default the format is:
         "options": {
           "header": false,
           "sep": ","
-        }
+}
 ```
 **Configuration parameters:**
-1. `type`: **Required**, recognizing only text "csv" how valid value.
-2. `options`: **Optional**, When being, know internal parameters below .
-3. `header`: Show a presence/absence of head in your dataset.
+1. `type`: **Required**, recognising only text "csv" as valid value.
+2. `options`: **Optional**, here you can set other parameters for the file.
+3. `header`: Show the presence/absence of header in your csv file.
 
    **Default value**: `false`
 4. `sep`: indicates the character used for separation of values.
@@ -40,8 +41,9 @@ By default the format is:
 fieldA,fieldB,fieldC,fieldD,fieldE
 aaaa,bbbb,cccc,dddd,eeee 
 ```
-## Generator format Json
-**Generator format Json**: unordere list of objects containing tuples of dataset, in format [Json](https://en.wikipedia.org/wiki/JSON).
+
+## JSON Format
+**JSON**: unordered list of objects containing tuples of dataset, in format [Json](https://en.wikipedia.org/wiki/JSON).
 Must be configured in the dataset specification same as below.
 ```
 "format": {
@@ -54,12 +56,12 @@ Must be configured in the dataset specification same as below.
 ```
 
 **Configuration parameters:**
-1. `type`: **Required**, recognizing only text "json-array" how valid value.
-2. `options`: **Optional**, When being, know internal parameters below .
-3. `pretty`: Indicate if outgoing JSON content must be formated in indentation mode.
+1. `type`: **Required**, recognising only text "json-array" as valid value.
+2. `options`: **Optional**, here you can set other parameters for the file.
+3. `pretty`: Indicate if outgoing JSON content must be formatted in indentation mode.
    
    **Default value**: `false`
-4. `minify`: Indicate if outgoing JSON content must be formated in compacted mode.
+4. `minify`: Indicate if outgoing JSON content must be formatted in compacted mode.
 
    **Default value**: `true`
 
