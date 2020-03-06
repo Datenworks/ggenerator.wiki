@@ -1,7 +1,7 @@
 _**# How the Serializer works**_
 
 Serializers allow complex data to be converted to native Python datatypes that can be easily rendered into JSON, or other content types.
-The rendered data can be send to a cloud environment like Google Cloud, Amazon AWS, through GCS or S3, or write the file to your home/Desktop.
+The rendered data can be sent to a cloud environment like Google Cloud, Amazon AWS, through GCS or S3, or write the file to your home/Desktop.
 In the dict['type'] you need to pass where you want to render the output, as the next 4 examples:
 
 `def test_valid_to_gcs(self):`
