@@ -141,6 +141,31 @@ date
 ------------------------------------------------------------------------------------
 
 ### **Boolean**: Logic value(0 or 1)
+
+**Example**
+```
+"size": 10,
+"fields": [
+        {
+          "name": "ask",
+          "type": "boolean",
+          "generator": {}
+        }
+```
+**Output**
+```
+ask
+True
+True
+True
+True
+True
+False
+False
+True
+False
+False
+```
 ------------------------------------------------------------------------------------
 
 ### **String**: String of random characters
@@ -153,6 +178,7 @@ date
 
 **Example**
 ```
+"sizze": 10,
 "fields": [
         {
           "name": "description",
@@ -183,6 +209,7 @@ gqltfyuhyeRUANb
 
 **Example**
 ```
+"size": 10, 
 "fields": [
         {
           "name": "age",
