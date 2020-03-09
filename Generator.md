@@ -98,7 +98,7 @@
 ### **Sequence TimeStamp**
 
    - `start_at`: initial value of the series, format ISO-8601 (`YYYY-MM-DDThh:mm:ssTZD`)
-   - `en_at`: final value of the series, format ISO-8601 (`YYYY-MM-DDThh:mm:ssTZD`)
+   - `end_at`: final value of the series, format ISO-8601 (`YYYY-MM-DDThh:mm:ssTZD`)
 
 **Example**
 ```
