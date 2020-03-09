@@ -30,7 +30,7 @@
       - Minimum value: -2147483648
       - Maximum value: 2147483647
    - Validations:
-      - `start_at` < `end_at`
+      - `start_at` less than `end_at`
 
 **Example**
 ```
@@ -51,7 +51,7 @@
       - Minimum value: 2.2250738585072014e-308
       - Maximum value: 1.7976931348623157e+308
    - Validations:
-      - `start_at` < `end_at`
+      - `start_at` less than `end_at`
 
 **Example**
 ```
