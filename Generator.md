@@ -1,15 +1,112 @@
-_**# How Generator Class works**_
+# GGenerator
 
-The handler file(which contains GeneratorsHandler) is responsible to integrate all the modules, serving as a facade to the user, through a dataset dict based given.
-Basically, your file needs to have the required arguments to a valid construction of the desired output, and they can't be missed or malformed. It's important that arguments fit in with the Spec section for good use of the code. The arguments are id, size, fields, format, serializers.
 
-_**Methods within:**_
+## Whats is Generator?
+**Generators** data type randomly. Has seven type generators.
 
-_**def get_valid_specification:**_
-This method will do the verification of your dataset to match the required parameters. When one of the passed parameters inside the dataset is wrong, the generator will raise a friendly Exception telling whats needs to be changed inside. The dict must start with the 'dataset' key, to work right.
+### **Sequence**: Sequence of consecutive integers
+   - `start_at`: Sequence initial value
+       - Minimum value: -2147483648
+       - Maximum value: 2147483647
 
-_**def generate_dataframe:**_ 
-This method has the response to generate the Dataframe with the dataset already checked and validated, calculating the size and numbers of fields that need to be filled inside the Dataframe. The generators class is based on the datatypes found in the generators folder, to get the right types, and form the DF correctly.
+**Example**
+```
+"fields": [
+        {
+          "name": "code",
+          "type": "integer:sequence",
+          "generator": {"start_at": 10}
+        }]
 
-_**def write_dataframe:**_ 
-If you need to write down your Dataframe(dict) and transform it into a String Type(maintaining the dict look), you can use this method. It will write everything you need! :)
+```
+
+### **Integer**: Integer numbers
+   - `start_at`: initial value of the series
+      - Minimum value: -2147483648
+      - Maximum value: 2147483647
+   - `end_at`: final value of the series
+      - Valor default: 0 (Zero)
+      - Minimum value: -2147483648
+      - Maximum value: 2147483647
+   - Validations:
+      - `start_at` < `end_at`
+
+**Example**
+```
+"fields": [
+        {
+          "name": "value",
+          "type": "integer",
+          "generator": {"start_at": 10, "end_at": 200}
+        }]
+```
+
+### **Float**: Real numbers
+   - `start_at`: initial value of the series
+      - Minimum value: 2.2250738585072014e-308
+      - Maximum value: 1.7976931348623157e+308
+   - `end_at`: final value of the series
+      - Minimum value: 2.2250738585072014e-308
+      - Maximum value: 1.7976931348623157e+308
+   - Validations:
+      - `start_at` < `end_at`
+
+**Example**
+```
+"fields": [
+        {
+          "name": "temperature",
+          "type": "float",
+          "generator": {"start_at": 10.50, "end_at": 200.98}
+        }]
+```
+
+### **TimeStamp**: Temporal value(date, time)
+   - `start_at`: initial value of the series, format ISO-8601 (`YYYY-MM-DDThh:mm:ssTZD`)
+   - `en_at`: final value of the series, format ISO-8601 (`YYYY-MM-DDThh:mm:ssTZD`)
+**Example**
+```
+"fields": [
+        {
+          "name": "date",
+          "type": "timestamp",
+          "generator": {"start_at": "1994-02-20T15:48:33-03:00", "end_at": "2012-07-31T19:55:00-03:00"}
+        }]
+
+```
+
+### **Boolean**: Logic value(0 or 1)
+
+### **String**: String of random characters
+
+   - `lenght`: Text size
+       - Default valor: 40
+   - Validations:  
+     - `lenght` must be greater and different than zero
+
+
+**Example**
+```
+"fields": [
+        {
+          "name": "description",
+          "type": "string",
+          "generator": {"length": 15}
+        }]
+```
+
+### **Sequence TimeStamp**
+
+   - `start_at`: initial value of the series, format ISO-8601 (`YYYY-MM-DDThh:mm:ssTZD`)
+   - `en_at`: final value of the series, format ISO-8601 (`YYYY-MM-DDThh:mm:ssTZD`)
+
+**Example**
+```
+"fields": [
+        {
+          "name": "age",
+          "type": "timestamp:sequence",
+          "generator": {"start_at": "1994-02-20T15:48:33-03:00", "end_at": "2012-07-31T19:55:00-03:00"}
+        }]
+```
+
