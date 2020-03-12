@@ -41,16 +41,31 @@ installed in the execution environment.
 
 `Signed URL`: Web address previously provided to upload dataset. Don't need previously AWS credentials(`access_key | secret_access_key`)
 
-**Example**
+**Example s3**
 
 ```
 "serializers": {
   "to": [
     {
-      "type": "s3 | s3-url",
+      "type": "s3",
       "options": {
       	"bucket": "bucket_name",
       	"key": "/path/to/file.json"
+      }
+    }
+  ]
+}
+```
+
+**Example `s3-url`**
+
+```
+"serializers": {
+  "to": [
+    {
+      "type": "s3-url",
+      "options": {
+      	"path": "S3 upload URL"
       }
     }
   ]
@@ -74,15 +89,30 @@ installed in the execution environment.
 
 `Signed URL`:  Web address previously provided to upload dataset. Don't need previously GCP IAM service account.
 
-**Example**
+**Example gcs**
 ```
 "serializers": {
   "to": [
     {
-      "type": "gcs | gcs-url",
+      "type": gcs-url",
       "options": {
       	"bucket": "bucket_name",
       	"key": "/path/to/file.json"
+      }
+    }
+  ]
+}
+```
+
+**Example gcs-url**
+```
+"serializers": {
+  "to": [
+    {
+      "type": "gcs-url",
+      "options": {
+      	"uri": "Signed URL GCS",
+
       }
     }
   ]
