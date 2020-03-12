@@ -118,7 +118,7 @@ installed in the execution environment.
 "serializers": {
   "to": [
     {
-      "type": gcs-url",
+      "type": gcs",
       "options": {
       	"bucket": "bucket_name",
       	"key": "/path/to/file.json"
