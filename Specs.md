@@ -31,6 +31,11 @@ _**serializers**_
 1. required;
 2. at least one serializer is necessary;
 
+_**locale**_
+1. required;
+2. at least one locale is necessary;
+3. must be a _**String**_ type. Ex.: "pt_BR"
+
 ## _**Outputs**_
 
 You need to pass the `"type"` key inside the file to generate the correct output, as the next examples.
@@ -64,11 +69,12 @@ _**Ex.2 s3-url type:**_
 
 Here there is a example of a full specification file, that you can use as model.
 
-```json
+```
 {
     "datasets": {
         "sample": {
             "size": 10,
+            "locale": "pt_BR",
             "fields": [
                 {
                     "name": "code",
@@ -94,22 +100,19 @@ Here there is a example of a full specification file, that you can use as model.
                 }
             ],
             "format": {
-                "type": "csv",
-                "options": {
-                    "header": false,
-                    "sep": ","
-                }
+                "type": "json",
+                  "options":{
+                    
+                    
+                  }
+                
             },
             "serializers": {
-                "to": [
-                    {
-                        "type": "file",
-                        "uri": "/tmp/sample.csv"
-                    },
-                    {
-                        "type": "file",
-                        "uri": "/tmp/another_dataset.csv"
-                    }
+              "to": [
+                 {
+                    "type": "file",
+                    "uri": "/home/user/dataset.json"
+                  }
                 ]
             }
         }
