@@ -24,14 +24,14 @@ _**fields:**_
 2. needs to be a `list`;
 3. at least one field is necessary;
 
-_**format**_
+_**format:**_
 1. required;
 
-_**serializers**_
+_**serializers:**_
 1. required;
 2. at least one serializer is necessary;
 
-_**locale**_
+_**locale:**_
 1. required;
 2. at least one locale is necessary;
 3. must be a _**String**_ type. Ex.: "pt_BR"
