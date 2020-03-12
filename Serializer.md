@@ -71,7 +71,7 @@ installed in the execution environment.
     {
       "type": "s3-url",
       "options": {
-      	"path": "S3 upload URL"
+      	"path": "json path that aws was given"
       }
     }
   ]
