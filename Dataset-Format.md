@@ -56,7 +56,7 @@ The configuration in the dataset specification must be the same as below.
 
 **Configuration parameters:**
 1. `type`: **Required**, recognising only text "JSON" as valid value.
-2. `options`: **The options will be further implemented**
+2. `options`: **The options feature will be further implemented**
 
 **Output example:**
 
