@@ -34,7 +34,7 @@ By default the format is:
      - `sep`: indicates the character used for separation of values.
 
        **Default value**: `,`
-     - `index`: indicates if you want index or not.
+     - `index`: indicates if you want index or not in dataset.
 
        **Default value**: `false`
  
