@@ -63,7 +63,7 @@ installed in the execution environment.
     - `bucket`: Bucket S3 name to receive dataset file.
     - `key`: Complete path to file upload inside the bucket informed.
 
-**Example `s3-url`**
+**Example s3-url**
 
 ```
 "serializers": {
@@ -83,6 +83,26 @@ installed in the execution environment.
     - `s3-url`: Upload mode based on URL previously provided.
 2. `options`: **Conditional**, Its required when type parameter is equal "s3-url". Recognising the parameters below:
     - `path`: Pre-signed URL to upload a object in S3
+
+**Example s3-url by prompt**
+
+```
+"serializers": {
+  "to": [
+    {
+      "type": "s3-url"
+    }
+  ]
+}
+```
+1.If `options` is not specified you need to write a S3 URL in prompt. 
+
+**Output**
+
+```
+$ ggenerator generate --spec /home/user/example-ds.json
+Type "example-ds" S3 upload URL:
+```
 
 ## Google Cloud Storage (GCS): 
 Data storage object store type in the Google Cloud Platform. Supports two upload modes of dataset content.
@@ -121,10 +141,7 @@ installed in the execution environment.
   "to": [
     {
       "type": "gcs-url",
-      "options": {
-      	"uri": "Signed URL GCS",
-
-      }
+      "uri": "Signed URL GCS"
     }
   ]
 }
@@ -135,3 +152,23 @@ installed in the execution environment.
     - `gcs-url`: Upload mode based on URL previously provided.
 2. `options`: **Conditional**, Its required when type parameter is equal "gcs-url". Recognising the parameters below:
     - `uri`: Signed URL to upload a object in GCS bucket.
+
+**Example gcs-url by prompt**
+
+```
+"serializers": {
+  "to": [
+    {
+      "type": "gcs-url"
+    }
+  ]
+}
+```
+
+1. If `uri` is not specified you need to write in prompt.
+
+**Output**
+```
+$ ggenerator generate --spec /home/user/example-ds.json
+Type "example-ds" GCS upload URL:
+```
