@@ -56,6 +56,12 @@ installed in the execution environment.
   ]
 }
 ```
+**Configuration parameters:**
+1. `type`: **Required**, recognising only text "s3" or "s3-url" as valid values.
+    - `s3`: Upload mode based on AWS IAM credentials.
+2. `options`: **Conditional**, Its required when type parameter is equal "s3". Recognising the parameters below:
+    - `bucket`: Bucket S3 name to receive dataset file.
+    - `key`: Complete path to file upload inside the bucket informed.
 
 **Example `s3-url`**
 
@@ -74,11 +80,9 @@ installed in the execution environment.
  
 **Configuration parameters:**
 1. `type`: **Required**, recognising only text "s3" or "s3-url" as valid values.
-    - `s3`: Upload mode based on AWS IAM credentials.
     - `s3-url`: Upload mode based on URL previously provided.
-2. `options`: **Conditional**, Its required when type parameter is equal "s3". Recognising the parameters below:
-    - `bucket`: Bucket S3 name to receive dataset file.
-    - `key`: Complete path to file upload inside the bucket informed.
+2. `options`: **Conditional**, Its required when type parameter is equal "s3-url". Recognising the parameters below:
+    - `path`: Pre-signed URL to upload a object in S3
 
 ## Google Cloud Storage (GCS): 
 Data storage object store type in the Google Cloud Platform. Supports two upload modes of dataset content.
@@ -104,6 +108,13 @@ installed in the execution environment.
 }
 ```
 
+**Configuration parameters:**
+1. `type`: **Required**, recognising only text "gcs" or "gcs-url" as valid values.
+    - `gcs`: Upload mode based on GCP IAM credentials.
+2. `options`: **Conditional**, Its required when type parameter is equal "gcs". Recognising the parameters below:
+    - `bucket`: Bucket GCS name to receive dataset file.
+    - `key`: Complete path to file upload inside the bucket informed.
+
 **Example gcs-url**
 ```
 "serializers": {
@@ -121,8 +132,6 @@ installed in the execution environment.
 
 **Configuration parameters:**
 1. `type`: **Required**, recognising only text "gcs" or "gcs-url" as valid values.
-    - `gcs`: Upload mode based on GCP IAM credentials.
     - `gcs-url`: Upload mode based on URL previously provided.
-2. `options`: **Conditional**, Its required when type parameter is equal "gcs". Recognising the parameters below:
-    - `bucket`: Bucket GCS name to receive dataset file.
-    - `key`: Complete path to file upload inside the bucket informed.
+2. `options`: **Conditional**, Its required when type parameter is equal "gcs-url". Recognising the parameters below:
+    - `uri`: Signed URL to upload a object in GCS bucket.
