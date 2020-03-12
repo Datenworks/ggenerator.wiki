@@ -21,7 +21,8 @@ By default the format is:
         "type": "csv",
         "options": {
           "header": false,
-          "sep": ","
+          "sep": ",",
+          "index": true
 }
 ```
 **Configuration parameters:**
@@ -29,10 +30,13 @@ By default the format is:
 2. `options`: **Optional**, here you can set other parameters for the file.
      - `header`: Show the presence/absence of header in your CSV file.
 
-       **Default value**: `false`
+       **Default value**: `true`
      - `sep`: indicates the character used for separation of values.
 
        **Default value**: `,`
+     - `index`: indicates if you want index or not.
+
+       **Default value**: `false`
  
 
 **Example:**
