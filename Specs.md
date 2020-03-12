@@ -46,7 +46,6 @@ For S3, you need to pass the options with 2 parameters: "bucket"(your bucket nam
 
 _**Ex.1 with options in S3:**_
 ```
-JSON
 {
     "to": [{
         "type": "s3",
