@@ -5,7 +5,7 @@ _**The Specification**_ is a file with the required parameters that the program 
 ## _**How specs works?**_
 
 To have a valid output, the specs need to be a `.json` file.
-By default, there are _**5 parameters**_ that you need to pass to create your specification file, and they will work as the dict keys and cannot be empty: _**id, size, fields, format, serializers**_.
+By default, there are _**6 parameters**_ that you need to pass to create your specification file, and they will work as the dict keys and cannot be empty: _**id, size, fields, format, serializers**_.
 
 ## _**Parameters**_
 Every single parameter has its own validators to work right, which are:
@@ -42,8 +42,11 @@ You need to pass the `"type"` key inside the file to generate the correct output
 
 ### _**For Amazon S3**_
 
-_**Ex.1 with a acess return method:**_
-```json
+For S3, you need to pass the options with 2 parameters: "bucket"(your bucket name) and "key"(your path/.filetype). With pre-signed Url, you can also pass the options, but if you don't, the terminal will ask for it.
+
+_**Ex.1 with options in S3:**_
+```
+JSON
 {
     "to": [{
         "type": "s3",
@@ -54,7 +57,7 @@ _**Ex.1 with a acess return method:**_
     ]
 }
 ```
-_**Ex.2 s3-url type:**_
+_**Ex.2 s3-url type without options:**_
 ```json
 {
     "to": [
@@ -67,7 +70,7 @@ _**Ex.2 s3-url type:**_
 
 ## _**Example**_
 
-Here there is a example of a full specification file, that you can use as model.
+Here there is an example of a full specification file, that you can use as a model.
 
 ```
 {
