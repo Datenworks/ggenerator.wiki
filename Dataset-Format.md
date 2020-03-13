@@ -51,20 +51,39 @@ aaaa,bbbb,cccc,dddd,eeee
 The configuration in the dataset specification must be the same as below.
 ```
 "format": {
-            "type": "json",
-              "options":{
-                    
-            } 
-          },
+  "type": "json-array",
+  "options":{
+    "indent": "pretty | minify"
+  }
+}
 ```
 
 **Configuration parameters:**
-1. `type`: **Required**, recognising only text "JSON" as valid value.
-2. `options`: **The options feature will be further implemented**
+1. `type`: **Required**, recognizing only text "json-array" as valid value.
+2. `options`: When present, recognizes the parameters below.
+     - `indent`: Indicates whether the output JSON content should be formatted in indentation or compact mode.
+       - `pretty`: Outgoing JSON content will be formatted in indentation mode.
+       - `minify`: Outgoing JSON content will be formatted in compact mode.
+
+        **Default Value**: `minify`
 
 **Output example:**
 
 ```
-[{"code":10,"date":1123332248000,"description":"hpsmwTImSIDluie"},{"code":11,"date":1077800110000,"description":"CroglhTyNNOdvgR"},{"code":12,"date":1232687920000,"description":"uYFNKPeynqiQDiH"},{"code":13,"date":801390033000,"description":"PUIZqOXBeuYMwsq"},{"code":14,"date":896000777000,"description":"nYfxKLdjxkqSJxK"},{"code":15,"date":1249918411000,"description":"XCSBrUCGVuUyPCf"},{"code":16,"date":1257991221000,"description":"BUItzCHaxVuKRER"},{"code":17,"date":1277260501000,"description":"fzoxfWIbHhbXmYW"},{"code":18,"date":1006532853000,"description":"qZYITtWmXlrakUC"},{"code":19,"date":1136988816000,"description":"cOcdbNdtycEUaQX"}]
+#pretty print
+[
+  {
+    "a": 1
+  },
+  {
+    "a": 2
+  },
+  {
+    "a": 3
+  }
+]
+
+#minify (compressed)
+[{"a":1},{"a":2},{"a":3}]
 
 ```
