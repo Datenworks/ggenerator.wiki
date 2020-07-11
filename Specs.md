@@ -73,52 +73,45 @@ Here there is an example of a full specification file, that you can use as a mod
 
 ```
 {
-    "datasets": {
-        "sample": {
-            "size": 10,
-            "locale": "pt_BR",
-            "fields": [
-                {
-                    "name": "code",
-                    "type": "integer:sequence",
-                    "generator": {
-                        "start_at": 10
-                    }
-                },
-                {
-                    "name": "date",
-                    "type": "timestamp",
-                    "generator": {
-                        "start_at": "1994-02-20T15:48:33-03:00",
-                        "end_at": "2012-07-31T19:55:00-03:00"
-                    }
-                },
-                {
-                    "name": "description",
-                    "type": "string",
-                    "generator": {
-                        "length": 15
-                    }
-                }
-            ],
-            "format": {
-                "type": "json",
-                  "options":{
-                    
-                    
-                  }
-                
-            },
-            "serializers": {
-              "to": [
-                 {
-                    "type": "file",
-                    "uri": "/home/user/dataset.json"
-                  }
-                ]
-            }
+  "datasets": {
+    "sample": {
+      "size": 10,
+      "locale": "pt_BR",
+      "fields": [
+        {
+          "name": "code",
+          "type": "integer:sequence",
+          "generator": {
+            "start_at": 10
+          }
+        },
+        {
+          "name": "date",
+          "type": "date_between",
+          "generator": {}
+        },
+        {
+          "name": "description",
+          "type": "pystr",
+          "generator": {
+            "max_chars": 15
+          }
         }
+      ],
+      "format": {
+        "type": "json-array",
+        "options": {}
+      },
+      "serializers": {
+        "to": [
+          {
+            "type": "file",
+            "uri": "/home/user/dataset.json"
+          }
+        ]
+      }
     }
+  }
 }
 ```
 
