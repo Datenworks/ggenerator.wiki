@@ -198,3 +198,78 @@ Object store service in the Microsoft Azure. Supports two upload modes of datase
     - `blob`: Full name of the file / object for the dataset to be loaded
 
 **ATTENTION**: To interact with Azure Blob Storage, please refer to [Azure SDK for Python - Blobs management](https://docs.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-python#copy-your-credentials-from-the-azure-portal). You must export a valid connection string to authorize GGenerator to write on a blob container.
+
+## SQL Database Serializers:
+
+A serializer capable of performing a direct data load in a SQL table available in the indicated DBMS 
+
+**Example sql**
+```
+"serializers": {
+  "to": [
+    {
+      "type": "sql",
+      "options": {
+        "engine": "mysql | postgres",
+        "method": "direct | cli",
+        "host": "fqdn | ip_address",
+        "port": 3306 | 5432,
+        "database": "database_name",
+        "schema": "schema_name",
+        "username": "database_username"
+      }
+    }
+  ]
+}
+```
+
+**Configuration parameters:**
+1. `type`: **Required**, recognising only text "sql" as valid value.
+2. `options`: **Required**, recognising the parameters below:
+    - `engine`: Indicates the type of database service to connect to
+      
+       **Required**: It supports the following options:
+
+        `mysql`: MySQL or MariaDB database
+        `postgres`: PostgreSQL database
+
+    - `method`: Connection mode to the informed database
+
+      **Optional**: It supports the following options:
+
+        `direct`: Direct database connection using a database driver
+        `cli`: Connection via command line interface available in the database client application at the user station.
+
+          **Default value**: `direct`
+
+    - `host`: Fully Qualified Domain Name (FQDN) or DBMS IP address
+
+      **Required**
+
+    - `port`: Network port
+
+      **Optional**
+      **Default**: `3306` (MySQL) or `5432` (Postgresql)
+
+    - `database`: Database name
+
+      **Required**
+
+    - `schema`: Database schema name for connection
+
+      **Optional**: It can assume default value according to the default configuration of each DBMS
+
+    - `username`: Username to connect to DBMS
+
+      **Required**
+
+For all cases, when executing the `generate` command, after the specification has been validated, user will be prompted to supply the database access password, as shown below:
+
+```
+$ ggenerator generate --spec /home/user/example-ds.json
+Database host: <FQDN or IP>
+Username: <USERNAME>
+Type <USERNAME>'s password:
+```
+
+If the `type` field of any serializer in a dataset is equal to` sql`, the format configured for the dataset must be `sql`
