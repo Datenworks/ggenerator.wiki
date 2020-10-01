@@ -1,7 +1,7 @@
 # GGenerator
 
 
-## Whats is format?
+## Whats is a formatter?
 **Dataset format** is a required specification to define what file type you would like to build. Right now we only have two types: CSV and Json. 
 
 ## CSV Format
