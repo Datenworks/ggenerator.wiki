@@ -197,4 +197,4 @@ Object store service in the Microsoft Azure. Supports two upload modes of datase
     - `container`: Valid Blog Storage container name for storing objects
     - `blob`: Full name of the file / object for the dataset to be loaded
 
-**ATTENTION**: To interact with Azure Blog Storage, please refer to [Azure SDK for Python - Blobs management](https://docs.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-python#copy-your-credentials-from-the-azure-portal). You must export a valid connection string to authorize GGenerator to write on a blob container.
+**ATTENTION**: To interact with Azure Blob Storage, please refer to [Azure SDK for Python - Blobs management](https://docs.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-python#copy-your-credentials-from-the-azure-portal). You must export a valid connection string to authorize GGenerator to write on a blob container.
