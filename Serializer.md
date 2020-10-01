@@ -2,14 +2,14 @@
 
 
 ## Whats is serializer?
-**Serializer** is an required specification to designate the path where you want to write AWS S3, GCS or a Local file.
+**Serializer** is a required specification to designate you want to write fake data
 
 ## How to use it?
 It's simple to use, basically you need to choose a type:
 
 Types:
 
-`s3-url | s3 | gcs | file | gcs-url`
+`s3-url | s3 | gcs | file | gcs-url | azure-bs | sql`
 
 ## Local file:
 Local files datasets must be configured as below:
@@ -105,7 +105,7 @@ Type "example-ds" S3 upload URL:
 ```
 
 ## Google Cloud Storage (GCS): 
-Data storage object store type in the Google Cloud Platform. Supports two upload modes of dataset content.
+Object store service in the Google Cloud Platform. Supports two upload modes of dataset content.
 
 `Service account`: Get access by [GCP IAM service account](https://cloud.google.com/iam/docs/service-accounts)
 previously 
@@ -172,3 +172,29 @@ installed in the execution environment.
 $ ggenerator generate --spec /home/user/example-ds.json
 Type "example-ds" GCS upload URL:
 ```
+
+## Microsoft Azure Blob Storage: 
+Object store service in the Microsoft Azure. Supports two upload modes of dataset content.
+
+**Example azure-bs**
+```
+"serializers": {
+    "to": [
+        {
+            "type": "azure-bs",
+            "options": {
+                "container": "ggenerator-samples",
+                "blob": "path/to/file"
+            }
+        }
+    ]
+}
+```
+
+**Configuration parameters:**
+1. `type`: **Required**, recognising only text "azure-bs" as valid value.
+2. `options`: **Required**, recognising the parameters below:
+    - `container`: Valid Blog Storage container name for storing objects
+    - `blob`: Full name of the file / object for the dataset to be loaded
+
+**ATTENTION**: To interact with Azure Blog Storage, please refer to [Azure SDK for Python - Blobs management](https://docs.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-python#copy-your-credentials-from-the-azure-portal). You must export a valid connection string to authorize GGenerator to write on a blob container.
