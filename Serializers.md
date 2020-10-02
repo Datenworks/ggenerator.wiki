@@ -2,7 +2,7 @@
 
 
 ## Whats is serializer?
-**Serializer** is a required specification to designate you want to write fake data
+**Serializer** is a required specification to designate how and where you want to write fake data
 
 ## How to use it?
 It's simple to use, basically you need to choose a type:
